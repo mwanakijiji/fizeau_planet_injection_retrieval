@@ -83,3 +83,21 @@ def test_positions_table_units():
     assert np.isclose(t["rad_pix"].iat[0], 5.)
     t = positions_table("polar", "lambda_over_D", radii=[1, 2], angles=[0, 90, 180], lod_pix=9.)
     assert len(t) == 6 and np.isclose(t["rad_pix"].max(), 18.)
+
+
+def test_airy_dark_rings():
+    from modules.shared.geometry import airy_dark_ring_radii
+    r = airy_dark_ring_radii(lod_pix=10., r_max_pix=45.)
+    assert np.allclose(r, [12.197, 22.331, 32.383, 42.411], atol=1e-3)
+
+
+def test_fizeau_dark_fringes():
+    from modules.shared.geometry import fizeau_dark_fringe_radii
+    assert np.allclose(fizeau_dark_fringe_radii(4., 15.), [2., 6., 10., 14.])
+
+
+def test_from_pixels_inverts_to_pixels():
+    from modules.shared.geometry import from_pixels, to_pixels
+    for unit in ("pix", "asec", "lambda_over_D"):
+        v = np.array([0., 0.3, 1.7])
+        assert np.allclose(from_pixels(to_pixels(v, unit, 0.0107, 9.4), unit, 0.0107, 9.4), v)

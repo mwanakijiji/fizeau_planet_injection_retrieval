@@ -104,7 +104,7 @@ def test_bisect_no_bracket_and_nan():
     assert res["status"] == "snr_nan"
 
 
-def test_bisect_max_iter_interpolates():
-    hist, res = log_bisect(lambda a: {"s2n": 5. * a / 3e-4}, 1e-3, target=5., tol=1e-9, max_iter=6)
-    assert res["status"] == "max_iter" and len(hist) == 6
+def test_bisect_max_trials_interpolates():
+    hist, res = log_bisect(lambda a: {"s2n": 5. * a / 3e-4}, 1e-3, target=5., tol=1e-9, max_trials=6)
+    assert res["status"] == "max_trials" and len(hist) == 6
     assert res["ampl_lo"] < 3e-4 < res["ampl_hi"] and abs(res["ampl_final"] / 3e-4 - 1) < 0.2

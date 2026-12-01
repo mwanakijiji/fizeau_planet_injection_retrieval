@@ -1,18 +1,19 @@
 """Fake-planet injection-and-retrieval entrypoint.
 
-Runs the stages of modules/pipeline.py (basis, decompose, inject, retrieve, sweep) for one
-dataset, described by scripts/config_files/datasets/<name>.ini and its blocks CSV.
+Runs the stages of modules/pipeline.py (host_basis, host_fit, amplitude_sweep,
+contrast_curve_1d, contrast_map_2d, fixed_amplitude_check) for one dataset. The dataset is described by
+scripts/config_files/datasets/<name>.ini (the complete config of the run) and its blocks CSV.
 
-Which stages run is set in the config: the ``[pipeline]`` section (True/False per stage,
-START_STAGE, START_DIR, CLOBBER) of the dataset .ini or of scripts/config_files/injection.ini.
-See modules/pipeline_plan.py. --start-stage overrides START_STAGE.
+Which stages run is set in the ``[pipeline]`` section of the dataset .ini (True/False per
+stage, START_STAGE, START_DIR, CLOBBER). See modules/pipeline_plan.py. --start-stage
+overrides START_STAGE.
 
 Examples:
     # the stages enabled in the config, from START_STAGE on
     python scripts/run_injection_retrieval.py --dataset procyon_240131
 
-    # only the sweep, reusing the basis and decomposition of an earlier run
-    python scripts/run_injection_retrieval.py --dataset procyon_240131 --start-stage sweep
+    # only the amplitude sweep (and what follows), reusing the host basis and fit of an earlier run
+    python scripts/run_injection_retrieval.py --dataset procyon_240131 --start-stage amplitude_sweep
 
     # a quick run on a subset of the science frames (overrides [frames] SCIENCE_SUBSET)
     python scripts/run_injection_retrieval.py --dataset procyon_240131 --frames 501-1500

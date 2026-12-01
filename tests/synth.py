@@ -69,7 +69,7 @@ def make_dataset(root, n_basis=40, n_sci=60, size=61, nd_factor=10., sat_level=N
     - noise (float): Gaussian noise sigma
     - pa_range (tuple): PA (deg) of the first and last science frame
     - seed (int): Random seed
-    - positions (str): ``[injection] POSITIONS`` (radius in lambda/D, angle)
+    - positions (str): ``[injection_positions] EXTRA_POSITIONS`` (radius in lambda/D, angle)
     - extra_ini (str): Appended to the .ini
 
     OUTPUTS:
@@ -110,15 +110,16 @@ def make_dataset(root, n_basis=40, n_sci=60, size=61, nd_factor=10., sat_level=N
         DIR_WRITE: %(DIR_HOME)s/out/
 
         [pipeline]
-        basis: True
-        decompose: True
-        inject: True
-        retrieve: True
-        sweep: True
-        START_STAGE: basis
+        host_basis: True
+        host_fit: True
+        amplitude_sweep: True
+        contrast_curve_1d: True
+        contrast_map_2d: True
+        fixed_amplitude_check: True
+        START_STAGE: host_basis
 
         [frames]
-        BASIS_SELECT: filter=F+ND
+        HOST_BASIS_SELECT: filter=F+ND
         SCIENCE_SELECT: filter=F, type=sci
 
         [optics]
@@ -135,13 +136,13 @@ def make_dataset(root, n_basis=40, n_sci=60, size=61, nd_factor=10., sat_level=N
         SAT_THRESHOLD: {0.9 * sat_level if sat_level is not None else ''}
         SAT_DILATE_PIX: 1
 
-        [injection]
+        [injection_positions]
         COORDS: polar
         UNITS: lambda_over_D
-        POSITIONS: {positions}
-        AMPL_START: 1e-2
+        EXTRA_POSITIONS: {positions}
 
-        [sweep]
+        [amplitude_sweep]
+        AMPL_START: 1e-2
         SN_TARGET: 5
         SN_TOL: 0.2
         AMPL_MIN: 1e-7
